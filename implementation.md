@@ -80,6 +80,16 @@ murcko-scaffolds/
 
 ---
 
+## Key Concepts
+
+- **Murcko decomposition** strips all side-chain substituents from a molecule, retaining only the ring systems and the linker atoms that connect them -- the minimal "framework" of a drug
+- **Generic scaffolds** go one step further by replacing all heteroatoms with carbon and all bond orders with single bonds, enabling grouping of compounds that share topology but differ in atom types
+- **SMILES canonicalization** is essential after decomposition: RDKit's `Chem.MolToSmiles` normalizes scaffold representations so that identical frameworks produce identical strings for grouping and counting
+- **Frequency ranking** reveals which scaffolds are over-represented in a compound set, guiding scaffold-hopping campaigns toward under-explored chemical space
+- **Edge-case handling** is required because acyclic molecules or very small fragments return empty Murcko scaffolds -- guarding with `mol.GetNumAtoms() > 0` prevents downstream failures
+
+---
+
 ## 3. Module Specification
 
 ### `load_compounds(path)` → pd.DataFrame
